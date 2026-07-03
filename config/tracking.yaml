@@ -1,0 +1,54 @@
+# YOLO26n-P2 tennis ball (single class). Run scripts/train_p2.py to generate weights.
+model: models/yolo26n-p2-tennis/weights/best.pt
+pretrained: yolo26n.pt
+classes: [0]
+selector_mode: simple   # simple | strict
+conf: 0.15
+bootstrap_conf: 0.15
+iou: 0.45
+imgsz: 1280
+trail_length: 30
+motion_predict: true
+max_predict_frames: 8
+stale_track_frames: 30
+
+motion_gate:
+  max_speed_px_per_frame: 120
+  gate_margin: 2.0
+  size_tolerance_min: 0.40
+  size_tolerance_max: 2.5
+  min_active_speed: 10
+  max_static_speed: 6
+
+ball_shape:
+  min_aspect_ratio: 0.50
+  max_aspect_ratio: 1.80
+  min_area: 30
+  max_area: 3000
+  min_diameter: 4
+
+region:
+  exclude_bottom_ratio: 0.88
+  exclude_top_ratio: 0.16
+  exclude_left_ratio: 0.08
+  exclude_right_ratio: 0.90
+  court_y_min: 0.18
+  court_y_max: 0.78
+
+track_lock:
+  frames: 2
+  distance_px: 140
+  min_motion_px: 6
+
+static_filter:
+  grid_size: 48
+  min_hits: 6
+  max_drift: 8
+
+roi_search:
+  enabled: true
+  expand_ratio: 3.5
+  min_crop_size: 96
+
+output_video: true
+output_csv: true

@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+output/
+runs/
+datasets/tennis-ball/images/
+datasets/tennis-ball/labels/
+models/
+*.pt
+!config/*.yaml
+.DS_Store
+.idea/
+.vscode/

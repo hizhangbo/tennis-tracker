@@ -1,0 +1,6 @@
+path: D:/code/github/tennis-tracker/datasets/tennis-ball
+train: images/train
+val: images/train
+names:
+  0: tennis_ball
+nc: 1
